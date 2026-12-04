@@ -1,0 +1,32 @@
+import React, { useState } from 'react'
+import SingleProduct from './SingleProduct'
+
+export default function Product({maincategory,data}) {
+    let[selected,setSelected]=useState('')
+  return (
+   <div className="container-fluid py-5">
+        <div className="container">
+            <div className="text-center mx-auto mb-5" >
+                <h5 className="d-inline-block text-primary text-uppercase border-bottom border-5">Our Latest Product</h5>
+                 <div className='d-flex'>
+                    <button className={`w-100 btn ${selected===""?'btn-primary':'btn-light'}`} onClick={()=>setSelected("")}>All</button>
+                     {maincategory.map(item=>{
+                    return <button className={`w-100 btn ${selected===item.name?'btn-primary':'btn-light'}`}key={item.id} onClick={()=>setSelected(item.name)}>{item.name}</button>
+                 })}
+                </div>
+            </div>
+            <div className="row g-5">
+                   {data.filter(x=>selected===""||x.maincategory==selected).map(item=>{
+                        return <div className='col-xl-4 col-lg-6 'key={item.id}>
+                           <SingleProduct item={item}/>
+                        </div>
+                    })
+                    }
+                </div>
+            </div>
+        </div>
+  
+  )
+}
+
+
