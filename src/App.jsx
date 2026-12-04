@@ -52,7 +52,7 @@ import AdminSettingpage from './Pages/AdminHome/SettingCategory/AdminSettingpage
 import PrivacypolicyPage from './Pages/Policies/PrivacypolicyPage'
 import ErrorPage from './Pages/ErrorPage'
 
-import SignUpPage from './Pages/User/SignUppage'
+import SignUpPage from './Pages/User/SignUpPage'
 import LoginPage from './Pages/User/LoginPage'
 import ProfilePage from './Pages/User/ProfilePage'
 import CartPage from './Pages/User/CartPage'
